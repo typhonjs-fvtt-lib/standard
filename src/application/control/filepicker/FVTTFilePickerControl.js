@@ -611,11 +611,11 @@ export class FVTTFilePickerControl
  * @property {boolean} [modal]             When true a modal file picker will be opened.
  *
  * @property {({
- *    background: string,
- *    closeOnInput: boolean,
- *    styles: { [key: string]: string | null },
- *    transition: import('#runtime/svelte/transition').TransitionFunction,
- *    transitionOptions: { [key: string]: any }
+ *    background?: string,
+ *    closeOnInput?: boolean,
+ *    styles?: { [key: string]: string | null },
+ *    transition?: import('#runtime/svelte/transition').TransitionFunction,
+ *    transitionOptions?: { [key: string]: any }
  * })} [modalOptions]                      Options for the modal glasspane / TJSGlasspane component.
  *
  * @property {({ urlString: string }) => void} [onURLString] Optional function invoked when URL string changes.
