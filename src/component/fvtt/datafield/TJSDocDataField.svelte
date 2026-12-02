@@ -1,5 +1,12 @@
 <script>
    /**
+    * This is just a barebones proof of concept of property path to FVTT document / TJSDocument experiment. It is
+    * unfinished and has one way subscribe / update complete. It is not exported nor publicly available, but kept
+    * around for a potential future Svelte 5 implementation.
+    *
+    * The property mapping is accomplished in a Svelte component, so is just an example and not how any final effort
+    * is meant to be designed.
+    *
     * @componentDocumentation
     */
 
