@@ -109,9 +109,9 @@
     "svelte": ">=4.x.x <5"
   },
   "devDependencies": {
-    "@rollup/plugin-node-resolve": "^16.0.0",
-    "@rollup/plugin-typescript": "^12.3.0",
-    "@typhonjs-build-test/esm-d-ts": "^0.4.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "@typhonjs-build-test/esm-d-ts": "^0.4.1",
     "@typhonjs-build-test/esm-d-ts-plugin-svelte": "^0.1.0",
     "@typhonjs-build-test/rollup-plugin-pkg-imports": "^0.8.0",
     "@typhonjs-config/eslint-config": "^0.6.3",
@@ -119,9 +119,9 @@
     "@typhonjs-svelte/standard-base": "github:typhonjs-svelte/standard-base#0.3.0-next.4",
     "@typhonjs-utils/file-util": "^0.3.0",
     "eslint": "^8.57.0",
-    "fs-extra": "^11.3.0",
-    "rollup": "^4.62.2",
-    "tslib": "^2.8.1",
+    "fs-extra": "^11.4.1",
+    "rollup": "^4.69.3",
+    "tslib": "^2.9.1",
     "typescript": "^6.0.3"
   },
   "engines": {
