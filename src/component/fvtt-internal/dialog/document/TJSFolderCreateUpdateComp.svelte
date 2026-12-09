@@ -127,7 +127,7 @@
       <div class=form-fields>
          <input type=text name=colorText bind:value={colorText} readonly />
          <input type=color bind:value={color} data-edit=color />
-         <button type=button on:click={() => color = origColor}><i class="fas fa-trash-restore"></i></button>
+         <button type=button on:click={() => color = origColor} aria-label="restore"><i class="fas fa-trash-restore"></i></button>
       </div>
    </div>
 
