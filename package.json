@@ -106,7 +106,7 @@
   },
   "peerDependencies": {
     "@typhonjs-fvtt/runtime": ">=0.3.0 <0.4.0",
-    "svelte": ">=4.x.x <5"
+    "svelte": ">=4.x.x <6"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^16.0.3",
