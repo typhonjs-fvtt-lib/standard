@@ -1,4 +1,8 @@
-import { fade }               from 'svelte/transition';
+import {
+   flushSync,
+   mount }                    from '#svelte';
+
+import { fade }               from '#svelte/transition';
 
 import { TJSDialog }          from '#runtime/svelte/application';
 import { TJSGlassPane }       from '#runtime/svelte/component/container';
@@ -264,7 +268,7 @@ export class FVTTFilePickerControl
       {
          glasspaneId = 'fvtt-file-picker-glasspane';
 
-         const gp = new TJSGlassPane({
+         const gp = mount(TJSGlassPane, {
             target: document.body,
             props: {
                id: glasspaneId,
@@ -273,14 +277,19 @@ export class FVTTFilePickerControl
                transition: modalOptions?.transition ?? fade,
                transitionOptions: modalOptions?.transitionOptions ?? { duration: 200 },
                styles: isObject(modalOptions?.styles) ? modalOptions?.styles : void 0
+            },
+
+            // TODO: Convert to `callback props` when Svelte 5 component conversions commence.
+            events: {
+               // When `closeOnInput` is true and a click on the glasspane occurs close the file picker app.
+               'glasspane:close': () => this.#filepickerApp?.close?.(),
+
+               // Close the file picker whenever the escape key is pressed.
+               'glasspane:keydown:escape': () => this.#filepickerApp?.close?.()
             }
          });
 
-         // When `closeOnInput` is true and a click on the glasspane occurs close the file picker app.
-         gp.$on('glasspane:close', () => this.#filepickerApp?.close?.());
-
-         // Close the file picker whenever the escape key is pressed.
-         gp.$on('glasspane:keydown:escape', () => this.#filepickerApp?.close?.());
+         flushSync();
 
          // Destroy the glasspane component when the Promise is resolved.
          promise.finally(() => TJSSvelte.util.outroAndDestroy(gp));
