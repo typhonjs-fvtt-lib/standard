@@ -561,30 +561,34 @@
 </script>
 
 <!-- Passing enrichedContent to the mount secret buttons action causes it to run when the content changes. -->
-<div bind:this={editorEl}
-     class="editor prosemirror tjs-editor {Array.isArray(options?.classes) ? options.classes.join(' ') : ''}"
-     class:click-to-edit={clickToEdit}
-     class:editor-active={editorActive}
-     use:applyStyles={options?.styles}
-     use:mountRevealSecretButtons={{ mountRevealButtons: !editorActive && editable, enrichedContent }}
-     on:click={onClick}
-     on:keydown={onKeydown}
-     on:keyup={onKeyup}
-     role=textbox
-     tabindex=0>
-    {#if editorButton}
-        <!-- svelte-ignore a11y-missing-attribute a11y-click-events-have-key-events -->
-        <a class=editor-edit on:click={() => initEditor()} role=button tabindex=-1><i class="fas fa-edit"></i></a>
-    {/if}
-    {#if editorActive}
-        <div bind:this={editorContentEl} class=editor-content></div>
-    {:else}
-        <div class=editor-enriched>
-            {@html enrichedContent}
-        </div>
-    {/if}
-</div>
-
+<!-- Ideally #key is unnecessary, but recently / v14 ProseMirror doesn't destroy it's elements so render entire editor on changes. -->
+{#key editorActive}
+   <div bind:this={editorEl}
+        class="editor prosemirror tjs-editor {Array.isArray(options?.classes) ? options.classes.join(' ') : ''}"
+        class:click-to-edit={clickToEdit}
+        class:editor-active={editorActive}
+        use:applyStyles={options?.styles}
+        use:mountRevealSecretButtons={{ mountRevealButtons: !editorActive && editable, enrichedContent }}
+        on:click={onClick}
+        on:keydown={onKeydown}
+        on:keyup={onKeyup}
+        role=textbox
+        tabindex=0>
+      {#if editorButton}
+      <!-- svelte-ignore a11y-missing-attribute a11y-click-events-have-key-events -->
+      <a class=editor-edit on:click={() => initEditor()} role=button tabindex=-1 aria-label="Edit">
+         <i class="fas fa-edit"></i>
+      </a>
+      {/if}
+      {#if editorActive}
+         <div bind:this={editorContentEl} class=editor-content></div>
+      {:else}
+      <div class=editor-enriched>
+         {@html enrichedContent}
+      </div>
+      {/if}
+   </div>
+{/key}
 <style>
     .editor {
         display: var(--tjs-editor-display, flex);
@@ -681,7 +685,7 @@
     }
 
     /* Don't add an initial margin top to first paragraph element in `.editor-content`. */
-    .tjs-editor .editor-container .editor-content :global(p:first-of-type) {
+    .tjs-editor .editor-content :global(p:first-of-type) {
         margin-top: 0;
     }
 
@@ -690,7 +694,7 @@
     }
 
     /* Do add an initial margin top to first paragraph element in `section.secret`. */
-    .tjs-editor .editor-container .editor-content :global(section.secret p:first-of-type) {
+    .tjs-editor .editor-content :global(section.secret p:first-of-type) {
         margin-top: 0.5em;
     }
 

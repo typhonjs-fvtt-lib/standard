@@ -539,7 +539,9 @@
      tabindex=0>
    {#if editorButton}
       <!-- svelte-ignore a11y-missing-attribute a11y-click-events-have-key-events -->
-      <a class=editor-edit on:click={onEditSaveButton} role=button tabindex=-1><i class={`fas ${editorActive ? 'fa-floppy-disk-circle-arrow-right' : 'fa-edit'}`}></i></a>
+      <a class=editor-edit on:click={onEditSaveButton} role=button tabindex=-1 aria-label="Edit">
+         <i class={`fas ${editorActive ? 'fa-floppy-disk-circle-arrow-right' : 'fa-edit'}`}></i>
+      </a>
    {/if}
    <code-mirror bind:this={codeMirrorEl} class="source-editor" managed disabled></code-mirror>
 </div>
