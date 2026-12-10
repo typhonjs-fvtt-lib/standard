@@ -1,4 +1,7 @@
 # Changelog
+## Release 0.3.1 (minor)
+- Fix TJSProseMirror component.
+
 ## Release 0.3.0 (major)
 - Foundry v13+ / Theme v2 support.
 - Types improvements.
